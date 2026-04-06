@@ -1,44 +1,38 @@
-
----
-
-## Страница 3: Диаграмма-деятельности-CRUD-мастерской (ИСПРАВЛЕНО)
+## Страница 3: Диаграмма-деятельности-CRUD-мастерской (РАБОЧАЯ)
 
 ```markdown
-# Диаграмма деятельности — CRUD операции над мастерской
-
-## Описание
-Диаграмма описывает процесс выполнения операций CREATE, READ, UPDATE, DELETE над сущностью «Мастерская».
+# Диаграмма деятельности — CRUD Workshop
 
 ## Диаграмма
 
 ```mermaid
 graph TD
-    A[Начало] --> B[Выбрать действие с мастерской]
-    B --> C{Действие}
+    Start[Start] --> Select[Select action]
+    Select --> Action{Action}
     
-    C -->|CREATE| D[Ввести данные мастерской]
-    D --> E{Проверка данных}
-    E -->|OK| F[INSERT в БД]
-    E -->|Ошибка| D
-    F --> B
+    Action -->|Create| Enter[Enter workshop data]
+    Enter --> Validate{Validate}
+    Validate -->|OK| Insert[INSERT into DB]
+    Validate -->|Error| Enter
+    Insert --> Select
     
-    C -->|READ| G[Выбрать мастерскую]
-    G --> H[SELECT из БД]
-    H --> I[Отобразить данные]
-    I --> B
+    Action -->|Read| Choose[Choose workshop]
+    Choose --> Sel[SELECT from DB]
+    Sel --> Show[Show data]
+    Show --> Select
     
-    C -->|UPDATE| J[Выбрать мастерскую]
-    J --> K[Изменить данные]
-    K --> L{Проверка данных}
-    L -->|OK| M[UPDATE в БД]
-    L -->|Ошибка| K
-    M --> B
+    Action -->|Update| ChooseUpd[Choose workshop]
+    ChooseUpd --> Change[Change data]
+    Change --> ValidateUpd{Validate}
+    ValidateUpd -->|OK| Update[UPDATE into DB]
+    ValidateUpd -->|Error| Change
+    Update --> Select
     
-    C -->|DELETE| N[Выбрать мастерскую]
-    N --> O{Есть связанные работы?}
-    O -->|Да| P[Ошибка: нельзя удалить]
-    O -->|Нет| Q[DELETE из БД]
-    P --> B
-    Q --> B
+    Action -->|Delete| ChooseDel[Choose workshop]
+    ChooseDel --> CheckRel{Has related?}
+    CheckRel -->|Yes| ErrorDel[Cannot delete]
+    CheckRel -->|No| Delete[DELETE from DB]
+    ErrorDel --> Select
+    Delete --> Select
     
-    C -->|Выход| R[Конец]
+    Action -->|Exit| End[End]
