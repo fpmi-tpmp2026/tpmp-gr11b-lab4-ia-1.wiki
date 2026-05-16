@@ -29,7 +29,7 @@
 |-------------|--------|
 | **Репозиторий №1** (документация + Wiki) | [https://github.com/fpmi-tpmp2026/tpmp-gr11b-lab4-ia-1](https://github.com/fpmi-tpmp2026/tpmp-gr11b-lab4-ia-1) |
 | **Репозиторий №2** (код + сборка) | [https://github.com/IgnatenkoIgorV/MOIBILCODE](https://github.com/IgnatenkoIgorV/MOIBILCODE) |
-| **GitHub Pages** | [https://ВАШ_ЛОГИН.github.io/НАЗВАНИЕ_РЕПОЗИТОРИЯ_1](https://ВАШ_ЛОГИН.github.io/НАЗВАНИЕ_РЕПОЗИТОРИЯ_1) |
+| **GitHub Pages** | [https://fpmi-tpmp2026.github.io/tpmp-gr11b-lab4-ia-1](https://fpmi-tpmp2026.github.io/tpmp-gr11b-lab4-ia-1) |
 
 ---
 
